@@ -1,0 +1,17 @@
+steps:
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  args:
+  - gcloud
+  - functions
+  - deploy
+  - audio-notifier-function
+  - --gen2
+  - --runtime=python311
+  - --region=us-central1
+  - --source=.
+  - --entry-point=whatsapp_webhook
+  - --trigger-http
+  - --allow-unauthenticated
+  - --set-env-vars=TWILIO_ACCOUNT_SID=$_TWILIO_ACCOUNT_SID,TWILIO_AUTH_TOKEN=$_TWILIO_AUTH_TOKEN,TWILIO_PHONE_NUMBER=$_TWILIO_PHONE_NUMBER,RECIPIENT_PHONE_NUMBER=$_RECIPIENT_PHONE_NUMBER,WA_VERIFY_TOKEN=$_WA_VERIFY_TOKEN,WA_ACCESS_TOKEN=$_WA_ACCESS_TOKEN,WA_PHONE_NUMBER_ID=$_WA_PHONE_NUMBER_ID,WA_APP_SECRET=$_WA_APP_SECRET,WA_GRAPH_API_VERSION=$_WA_GRAPH_API_VERSION,GCS_BUCKET_NAME=$_GCS_BUCKET_NAME
+options:
+  logging: CLOUD_LOGGING_ONLY

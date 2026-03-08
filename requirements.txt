@@ -1,0 +1,7 @@
+# Simplified dependencies for Google Cloud Function
+Flask
+requests
+google-cloud-texttospeech
+google-cloud-storage
+twilio
+pydub
