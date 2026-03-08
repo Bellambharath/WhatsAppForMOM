@@ -1,0 +1,14 @@
+# Secrets and local artifacts
+google-credentials.json
+.env
+
+# Local tools and profiles
+ngrok.exe
+chrome_profile/
+.vs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
